@@ -15,6 +15,10 @@ public class HomePage extends BasePage {  // Page Object — элементы и
         open("/");
     }
 
+    public SelenideElement layout() {
+        return layout;
+    }
+
     public SelenideElement welcomeMessage() {
         return welcomeMessage;
     }

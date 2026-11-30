@@ -31,4 +31,8 @@ public class LoginPage extends BasePage {  // Page Object — элементы �
     public void submit() {
         submitButton.click();
     }
+
+    public SelenideElement errorMessage() {
+        return errorMessage;
+    }
 }
