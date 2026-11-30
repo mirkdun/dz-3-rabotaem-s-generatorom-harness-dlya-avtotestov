@@ -5,8 +5,6 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import pages.*;
 
-import static com.codeborne.selenide.Condition.and;
-import static com.codeborne.selenide.Condition.not;
 import static com.codeborne.selenide.Condition.text;
 import static com.codeborne.selenide.Condition.visible;
 import static com.codeborne.selenide.Selenide.closeWebDriver;
@@ -23,20 +21,22 @@ public class HomeTest {  // тестовый класс
 
     // Главная после логина — каркас и приветствие
     @Test
-    void homeAfterLoginTest() {
+    void homeLayoutAfterLoginTest() {
         Configuration.baseUrl = "https://autotests.ai/stack/backend-java-spring/frontend-typescript-react";  // адрес тестируемого приложения
         loginPage.openPage();
         loginPage.setUserName(USERNAME);
         loginPage.setPassword(PASSWORD);
         loginPage.submit();
-        homePage.layout().shouldHave(and("layout with welcome", visible, text("Welcome, " + USERNAME + "!")));
+        homePage.welcomeMessage().shouldHave(text("Welcome, " + USERNAME + "!"));
+        homePage.layout().shouldBe(visible);
     }
 
     // Главная без сессии — каркас без приветствия
     @Test
-    void homeWithoutSessionTest() {
+    void anonymousHomeTest() {
         Configuration.baseUrl = "https://autotests.ai/stack/backend-java-spring/frontend-typescript-react";  // адрес тестируемого приложения
         homePage.openPage();
-        homePage.layout().shouldHave(and("layout without welcome", visible, not(text("Welcome"))));
+        homePage.layout().shouldBe(visible);
+        homePage.welcomeMessage().shouldNotBe(visible);
     }
 }

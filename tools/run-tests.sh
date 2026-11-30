@@ -126,13 +126,13 @@ case "$1:${2-}" in
     ;;
   'one:home-after-login')
     require_sut
-    printf '%s\n' '+ gradle --offline test --tests '\''tests.HomeTest.homeAfterLoginTest'\'''
-    exec gradle --offline test --tests 'tests.HomeTest.homeAfterLoginTest'
+    printf '%s\n' '+ gradle --offline test --tests '\''tests.HomeTest.homeLayoutAfterLoginTest'\'''
+    exec gradle --offline test --tests 'tests.HomeTest.homeLayoutAfterLoginTest'
     ;;
   'one:home-without-session')
     require_sut
-    printf '%s\n' '+ gradle --offline test --tests '\''tests.HomeTest.homeWithoutSessionTest'\'''
-    exec gradle --offline test --tests 'tests.HomeTest.homeWithoutSessionTest'
+    printf '%s\n' '+ gradle --offline test --tests '\''tests.HomeTest.anonymousHomeTest'\'''
+    exec gradle --offline test --tests 'tests.HomeTest.anonymousHomeTest'
     ;;
   'group:login')
     require_sut
